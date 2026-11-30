@@ -1,0 +1,58 @@
+# Cada hora lee el calendario de Diana, guarda los días ocupados en ocupados.json
+# y publica la web en GitHub Pages. También se ejecuta al subir cambios.
+name: Calendario y web
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # cada hora, al minuto 17
+  push:
+    branches: [main]
+  workflow_dispatch:       # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Leer los días ocupados del calendario
+        env:
+          HORAS_MINIMAS: '0'   # 0 = cualquier evento ocupado cierra el día; 3 = solo los de 3 horas o más
+        run: |
+          pip install -q icalendar recurring-ical-events
+          python tools/calendario.py
+
+      - name: Guardar los cambios
+        run: |
+          if [ -n "$(git status --porcelain ocupados.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ocupados.json
+            git commit -m "Calendario: días ocupados actualizados"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: publicar
+        uses: actions/deploy-pages@v4
