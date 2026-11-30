@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="es" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyPaula: decoración de eventos en Madrid</title>
+<meta name="description" content="Soy Diana y decoro cumpleaños, comuniones, quince años y baby showers en Madrid y alrededores. También alquilo material y hago regalos personalizados.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MyPaula: decoración de eventos en Madrid">
+<meta property="og:description" content="Soy Diana y decoro cumpleaños, comuniones, quince años y baby showers en Madrid. Escríbeme por WhatsApp y te preparo el presupuesto.">
+<meta property="og:url" content="https://mypauladeco.github.io/MyPaulaWeb/">
+<meta property="og:image" content="https://mypauladeco.github.io/MyPaulaWeb/share.jpg"><!-- si cambia la dirección (dominio propio), cambiar aquí, en og:url y en canonical -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#fffcfd">
+<link rel="canonical" href="https://mypauladeco.github.io/MyPaulaWeb/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<!-- letra de la web incluida en la propia web (sin pedirla a Google) -->
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-display: swap; font-weight: 400 700;
+  src: url(fonts/schibsted-grotesk.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-display: swap; font-weight: 400 700;
+  src: url(fonts/schibsted-grotesk-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+</style>
+<link rel="preload" href="logo/mypaula-firma.png" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
+<!-- colores de la marca: blanco, rosa pastel (acento) y un tinta oscura cálida para el texto -->
+<style>
+:root {
+  --p-bg: #fffcfd; --p-surface: #fbeef2; --p-ink: #2e2328; --p-muted: #71676b;
+  --p-accent: #f2b8c6; --p-accent-ink: #111111; --p-action: #2e2328; --p-action-ink: #fffcfd;
+  --p-inv-bg: #2e2328; --p-inv-surface: #3b3035; --p-inv-ink: #fffcfd; --p-inv-muted: #a9a2a5;
+  --p-inv-accent: #f2b8c6; --p-inv-accent-ink: #111111; --p-inv-action: #f2b8c6; --p-inv-action-ink: #111111;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('rv-js');setTimeout(()=>{if(!window.__mpReady){document.querySelectorAll('[data-rv]').forEach(e=>e.classList.add('is-in'));document.querySelectorAll('.hero h1').forEach(h=>h.classList.add('is-writing'))}},6000)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- CSS de la página: solo lo que va dentro de las fotos y del chat del paso 1 -->
+<style>
+  .pic { margin: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); }
+  .pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pic--43 { aspect-ratio: 4 / 3; }
+  .pic--32 { aspect-ratio: 16 / 10; }
+  .pic--45 { aspect-ratio: 4 / 5; }
+  .pic--11 { aspect-ratio: 1 / 1; }
+  #eventos .pic { align-self: stretch; min-height: 420px; }
+  #diana { --accent: #b4436c; }
+  #diana .pic { aspect-ratio: 4 / 5; }
+  #como .panel { --p-h: 400px; }
+  .chat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-3); padding: var(--s-5); background: var(--p-surface); }
+  .chat__msg { max-width: 82%; padding: var(--s-3) var(--s-4); border-radius: 16px; font-size: var(--t-small); line-height: 1.45; background: #fff; color: var(--p-ink); }
+  .chat__msg--me { align-self: flex-end; background: var(--p-accent); color: #111; border-bottom-right-radius: 4px; }
+  .chat__msg--her { align-self: flex-start; border-bottom-left-radius: 4px; }
+  .chat__who { display: block; font-size: 13px; font-weight: 500; color: var(--p-muted); margin-bottom: 2px; }
+  .menu-card .panel > img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  #eventos .rows__value { white-space: nowrap; max-width: none; font-size: var(--t-small); color: var(--muted); text-decoration-color: transparent; transition: color .2s; }
+  #eventos .rows > li:hover .rows__value, #eventos .rows__value:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
+  #eventos .rows > li { padding-block: 16px; }
+  #eventos .rows > li > p { margin-top: 4px; }
+  /* título de portada: "MyPaula" con la firma del logo */
+  .hero h1 .h1-firma { display: inline-block; height: 1.65em; width: auto; vertical-align: -0.48em; margin-left: .05em; }
+  /* la firma se escribe sola, de izquierda a derecha, con un borde suave como la tinta */
+  .hero h1 .h1-firma {
+    -webkit-mask-image: linear-gradient(90deg, #000 48%, transparent 58%); mask-image: linear-gradient(90deg, #000 48%, transparent 58%);
+    -webkit-mask-size: 230% 100%; mask-size: 230% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  html:not(.rv-js) .hero h1 .h1-firma { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  .hero h1.is-writing .h1-firma { animation: firma-escribe 1.5s cubic-bezier(.45, .05, .35, 1) forwards; }
+  @keyframes firma-escribe { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero h1 .h1-firma { -webkit-mask-image: none; mask-image: none; }
+    .hero h1.is-writing .h1-firma { animation: firma-aparece .6s ease both; }
+    @keyframes firma-aparece { from { opacity: 0; } }
+  }
+  .nav__logo > img.brand-bar { display: block; height: 50px; width: auto; }
+  .brand-full { display: block; width: 100%; max-width: 340px; height: auto; margin-left: auto; }
+  @media (max-width: 1023px) { .nav__logo > img.brand-bar { height: 40px; } .brand-full { margin-left: 0; max-width: 260px; } }
+  .note { margin-top: var(--s-6); max-width: 62ch; }
+  @media (max-width: 639px) { #como .panel { --p-h: 280px; } }
+
+  /* animaciones al desplazar: suben y aparecen; en cascada dentro de un grupo */
+  html.rv-js [data-rv] { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rv-d, 0ms); }
+  html.rv-js [data-rv="zoom"] { transform: translateY(20px) scale(.94); }
+  html.rv-js [data-rv="pop"] { transform: translateY(12px) scale(.9); transition-duration: .5s; }
+  html.rv-js [data-rv].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html.rv-js [data-rv] { opacity: 1; transform: none; transition: none; } }
+
+  /* vídeo de portada y su botón de pausa */
+  .hero__bg[data-hero-video] { pointer-events: none; }
+  .video-toggle { position: absolute; z-index: 2; right: var(--gut); bottom: var(--s-6); width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgb(255 255 255 / .9); color: var(--p-ink); display: grid; place-items: center; cursor: pointer; }
+  .video-toggle svg { width: 16px; height: 16px; }
+  .video-toggle .i-play { display: none; }
+  .video-toggle[data-state="paused"] .i-play { display: block; }
+  .video-toggle[data-state="paused"] .i-pause { display: none; }
+  @media (max-width: 1023px) { .video-toggle { top: calc(var(--nav) + var(--photo) - 56px); bottom: auto; right: var(--s-4); } }
+
+  /* vídeo vertical de eventos */
+  .reel { margin: 0; height: 100%; max-height: 660px; aspect-ratio: 9 / 16; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .reel > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* eventos: fondo rosa pastel con onda hacia la sección siguiente */
+  #eventos.section { position: relative; background: #f9e1e9; padding-bottom: calc(var(--padb, 96px) + 90px); height: auto; min-height: 100svh; }
+  #eventos .rows > li { border-color: rgb(46 35 40 / .12); }
+  #eventos .reel-col { display: flex; justify-content: center; align-items: flex-start; align-self: stretch; padding-top: 120px; }
+  #eventos .reel { height: auto; width: min(100%, 360px); max-height: none; }
+  .wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 110px; overflow: hidden; pointer-events: none; line-height: 0; }
+  .wave svg { position: absolute; bottom: 0; left: 0; width: 200%; max-width: none; height: 100%; }
+  .wave .w1 { fill: var(--wave-mid, #fbeef2); animation: wave-drift 22s linear infinite; }
+  .wave .w2 { fill: var(--wave-end, #fffcfd); animation: wave-drift 15s linear infinite reverse; }
+  .wave--top { top: -1px; bottom: auto; transform: scaleY(-1); }
+  #alquiler.section { position: relative; overflow: hidden; padding-top: calc(var(--padt, 96px) + 70px); padding-bottom: calc(var(--padb, 96px) + 70px); height: auto; min-height: 100svh; --wave-mid: #f9e1e9; --wave-end: #fffcfd; }
+  @keyframes wave-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .wave svg { animation: none; } }
+  @media (max-width: 1023px) { #eventos .reel-col { padding-top: var(--s-6); } .wave { height: 70px; } }
+  @media (max-width: 1023px) { .reel { height: auto; width: min(100%, 340px); } #eventos .reel { width: min(100%, 340px); } }
+
+
+  /* decoración en 3D del cierre: la foto entera gira hacia el ratón (o al desplazar en el móvil), con brillo y sombra */
+  .d3 { --mx: 0; --my: 0; position: relative; width: 100%; max-width: 900px; margin: var(--s-7) auto 0; perspective: 1100px; }
+  .d3__stage { position: relative; aspect-ratio: 1044 / 687; transform-style: preserve-3d; transform: rotateY(calc(var(--mx) * 13deg)) rotateX(calc(var(--my) * -6deg)) translateZ(0); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .d3__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(calc(var(--mx) * -14px) 22px 22px rgb(46 35 40 / .14)); transition: filter .6s cubic-bezier(.2,.7,.2,1); }
+  .d3__shine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .75) 48%, transparent 62%) no-repeat;
+    background-size: 220% 100%; background-position: calc(50% - var(--mx) * 45%) 0;
+    -webkit-mask: url(fotos/decoracion-15.webp) center / contain no-repeat; mask: url(fotos/decoracion-15.webp) center / contain no-repeat;
+    transition: background-position .6s cubic-bezier(.2,.7,.2,1); }
+  .d3__floor { position: absolute; left: 6%; right: 4%; bottom: -1%; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgb(46 35 40 / .18), transparent); filter: blur(6px); transform: translateX(calc(var(--mx) * -18px)) scaleX(calc(1 - var(--my) * .04)); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  html.rv-js .d3:not(.is-in) .d3__stage { opacity: 0; transform: translateY(60px) rotateX(18deg) scale(.94); }
+  .d3.is-in .d3__stage { transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity 1s ease; }
+  .d3.is-entering .d3__stage { transition: transform 1.3s cubic-bezier(.16,.84,.24,1), opacity 1s ease; }
+  @media (prefers-reduced-motion: reduce) { .d3__stage, .d3__shine, .d3__floor { transition: none; transform: none; } html.rv-js .d3 .d3__stage { opacity: 1; transform: none; } }
+
+  /* menú: entre 1024 y 1399 px no caben las seis palabras junto al logo; Alquiler y Fechas quedan en el menú del móvil y en el pie */
+  @media (min-width: 1024px) and (max-width: 1399px) { .nav--split .nav__item--wide { display: none; } }
+
+
+  /* ventana de WhatsApp en ordenador */
+  .wa-dlg { width: min(420px, calc(100vw - 32px)); padding: var(--s-7, 40px) var(--s-6, 32px) var(--s-6, 32px); border: 0; border-radius: 24px; background: var(--bg); color: var(--ink);
+    box-shadow: 0 30px 80px rgb(46 35 40 / .28); text-align: center; }
+  .wa-dlg::backdrop { background: rgb(46 35 40 / .45); backdrop-filter: blur(3px); }
+  .wa-dlg[open] { animation: wa-in .32s cubic-bezier(.16, 1, .3, 1); }
+  .wa-dlg[open]::backdrop { animation: wa-fade .32s ease; }
+  @keyframes wa-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+  @keyframes wa-fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .wa-dlg[open], .wa-dlg[open]::backdrop { animation: none; } }
+  .wa-dlg__close { position: absolute; top: 12px; right: 12px; margin: 0; }
+  .wa-dlg__close button { width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  .wa-dlg__close button:hover { background: var(--p-surface); }
+  .wa-dlg__close svg { width: 16px; height: 16px; }
+  .wa-dlg__h { margin: 0 0 var(--s-3); font-size: 28px; }
+  .wa-dlg__p { margin: 0 auto; max-width: 32ch; color: var(--muted); font-size: 16px; line-height: 1.45; }
+  .wa-dlg__qr { width: 216px; height: 216px; margin: var(--s-5) auto var(--s-4); padding: 10px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgb(46 35 40 / .08); }
+  .wa-dlg__qr svg { display: block; width: 100%; height: 100%; }
+  .wa-dlg__msg { margin: 0 auto var(--s-5); max-width: 34ch; font-size: 14px; line-height: 1.4; color: var(--muted); font-style: italic; }
+  .wa-dlg__msg:empty { display: none; }
+  .wa-dlg__open { width: 100%; justify-content: center; }
+  .wa-dlg__num { margin-top: var(--s-4); display: flex; align-items: center; justify-content: center; gap: var(--s-3); flex-wrap: wrap; font-size: 15px; }
+  .wa-dlg__copy { min-height: 44px; padding: 0 var(--s-4); border-radius: 999px; border: 1px solid var(--line-strong, rgb(46 35 40 / .2)); background: var(--bg); color: var(--ink); font: 500 15px/1 var(--font-text); cursor: pointer; transition: background .2s, transform .15s; }
+  .wa-dlg__copy:hover { background: var(--p-surface); }
+  .wa-dlg__copy:active { transform: scale(.96); }
+
+  /* ---------- MÓVIL: menos aire entre secciones y bloques más compactos ---------- */
+  #eventos .rows > li > p { grid-column: 1 / -1; }
+  @media (max-width: 639px) {
+    main > section.section:not(.hero) { height: auto; min-height: 0; padding-top: 64px; padding-bottom: 24px; }
+    main > section.section:not(.hero) + section.section { margin-top: 0; }
+    #eventos.section { min-height: 0; padding-bottom: 96px; }
+    #alquiler.section { min-height: 0; padding-top: 112px; padding-bottom: 96px; }
+    .wave { height: 56px; }
+    #eventos .rows > li { padding-block: 14px; }
+    #eventos .rows > li:first-child { padding-top: 0; }
+    #diana .mo-wh__text { font-size: 25px; line-height: 1.22; }
+    #como .panel { --p-h: 190px; }
+    #como .grid { gap: var(--s-4); }
+    #disponibilidad .cal { padding: 12px 6px; }
+    #disponibilidad .cal__week, #disponibilidad .cal__grid { gap: 2px; }
+    #disponibilidad .cal__day { max-height: none; }
+    #eventos .reel { width: min(100%, 300px); }
+  }
+  @media (max-width: 379px) {
+    #disponibilidad .cal { margin-inline: calc(8px - var(--gut, 24px)); }
+    footer#pie { padding-bottom: calc(var(--s-6) + var(--bar, 64px)); }
+  }
+
+  /* contacto */
+  .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .contact__row { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-5); border-radius: var(--r-lg); background: var(--p-surface); color: var(--ink); text-decoration: none; transition: transform .2s cubic-bezier(.2,.7,.2,1), background .2s; }
+  .contact__row:hover { transform: translateY(-2px); background: #f8e3ea; }
+  .contact__icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 999px; background: var(--bg); display: grid; place-items: center; }
+  .contact__icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .contact__label { display: block; font-size: var(--t-small); color: var(--muted); }
+  .contact__value { display: block; font-size: 20px; font-weight: 500; }
+  #presupuesto .d3 { margin-top: var(--s-6); }
+  #presupuesto.section, #contacto.section, #diana.section, #disponibilidad.section, #preguntas.section { height: auto; min-height: 0; }
+  #contacto.section { padding-bottom: var(--s-8, 96px); }
+
+  /* galerías deslizables */
+  .rail-wrap { position: relative; }
+  .rail { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: min(calc((100% - 3 * var(--s-4)) / 4.4), calc((100svh - 360px) / 2 * .8)); gap: var(--s-4);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+    scrollbar-width: none; cursor: grab; outline-offset: 6px; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+  .rail.is-dragging .rail__item { pointer-events: none; }
+  .rail__item { scroll-snap-align: start; display: block; border-radius: var(--r-lg); }
+  .rail__item img { transition: transform .6s cubic-bezier(.2,.7,.2,1); -webkit-user-drag: none; user-select: none; }
+  html.rv-js .rail__item[data-rv] { transform: translateY(22px) scale(.96); transition-duration: .7s; }
+  html.rv-js .rail__item[data-rv].is-in { transform: none; }
+  .rail__item:hover img { transform: scale(1.03); }
+  .rail-nav { position: absolute; inset: 0; pointer-events: none; }
+  .rail-nav > button { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: auto; width: 52px; height: 52px; margin: 0;
+    background: rgb(255 255 255 / .95); box-shadow: 0 6px 20px rgb(46 35 40 / .16); border-color: transparent; transition: opacity .25s, transform .15s; }
+  .rail-nav > button:hover:not(:disabled) { transform: translateY(-50%) scale(1.06); }
+  .rail-nav > button:active:not(:disabled) { transform: translateY(-50%) scale(.94); }
+  .rail-nav > button:disabled { opacity: 0; pointer-events: none; }
+  .rail-nav > [data-rail-prev] { left: -26px; }
+  .rail-nav > [data-rail-next] { right: -26px; }
+  @media (max-width: 1023px) { .rail { grid-auto-columns: calc((100% - 2 * var(--s-3)) / 3.2); gap: var(--s-3); } .rail-nav > [data-rail-prev] { left: -8px; } .rail-nav > [data-rail-next] { right: -8px; } }
+  @media (max-width: 639px) { .rail { grid-auto-columns: 44%; } .rail-nav > button { width: 44px; height: 44px; } .rail-nav > [data-rail-prev] { left: -6px; } .rail-nav > [data-rail-next] { right: -6px; } }
+
+  /* alquiler: una sola fila, cada pieza con su nombre y sus datos */
+  .rail.rail--one { grid-template-rows: auto; grid-auto-columns: min(calc((100% - 3 * var(--s-4)) / 4.2), calc((100svh - 470px) * .8)); }
+  .rent { color: inherit; text-decoration: none; }
+  .ground-inverse .rail-nav > button { background: #fff; color: var(--p-ink); }
+  .rent .pic { margin-bottom: var(--s-3); }
+  .rent__name { display: block; font-size: 18px; font-weight: 500; line-height: 1.3; }
+  .rent__info { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--p-inv-muted, #a9a2a5); }
+  @media (max-width: 1023px) { .rail.rail--one { grid-auto-columns: calc((100% - 2 * var(--s-3)) / 2.6); } }
+  @media (max-width: 639px) { .rail.rail--one { grid-auto-columns: 64%; } }
+
+  /* calendario de disponibilidad */
+  .cal-note { margin: var(--s-3) 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 40ch; }
+  .cal-note strong { color: var(--ink); font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .chip { min-height: 44px; padding: 0 var(--s-4); border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: 500 15px/1 var(--font-text); cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+  .chip:hover { border-color: var(--ink); }
+  .chip:active { transform: scale(.96); }
+  .chip[aria-pressed="true"] { background: var(--p-accent); border-color: var(--p-accent); color: #111; }
+  .chip.is-flash { animation: chip-elegido .7s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes chip-elegido { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgb(242 184 198 / .9); } 35% { transform: scale(1.1); } 100% { transform: scale(1); box-shadow: 0 0 0 14px rgb(242 184 198 / 0); } }
+  .cal.is-flash { animation: cal-elegido 1.1s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes cal-elegido { 0% { box-shadow: 0 0 0 0 rgb(242 184 198 / .85); } 100% { box-shadow: 0 0 0 22px rgb(242 184 198 / 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .chip.is-flash { animation: chip-elegido-suave .7s ease; }
+    @keyframes chip-elegido-suave { 0% { background: #eda5b7; } }
+    .cal.is-flash { animation: none; }
+  }
+  .legend { display: flex; gap: var(--s-5); flex-wrap: wrap; font-size: var(--t-small); color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: var(--s-2); vertical-align: -2px; }
+  .legend .l-free::before { background: var(--p-accent); }
+  .legend .l-busy::before { background: #ece6e8; }
+  .cal { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-6); }
+  .cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-5); }
+  .cal__title { font: var(--display-weight) 28px/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
+  .cal__title::first-letter { text-transform: uppercase; }
+  .cal__nav { display: flex; gap: var(--s-2); }
+  .cal__btn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform .15s, border-color .2s; }
+  .cal__btn:hover:not(:disabled) { border-color: var(--ink); }
+  .cal__btn:active:not(:disabled) { transform: scale(.92); }
+  .cal__btn:disabled { opacity: .35; cursor: default; }
+  .cal__btn svg { width: 14px; height: 14px; }
+  .cal__week, .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .cal__week { margin-bottom: var(--s-2); font-size: 13px; font-weight: 500; color: var(--muted); text-align: center; }
+  .cal__day { aspect-ratio: 1 / 1; max-height: 56px; display: grid; place-items: center; border-radius: 10px; font: 500 16px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+  .cal__day.is-free { background: var(--p-accent); color: #111; text-decoration: none; transition: transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s, background .18s; }
+  .cal__day.is-free:hover { transform: translateY(-2px) scale(1.06); background: #eda5b7; }
+  .cal__day.is-free:active { transform: scale(.95); }
+  /* sin Google Calendar conectado: todos los días se consultan, sin marcar libres ni ocupados */
+  .cal__day.is-open { background: var(--bg); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgb(46 35 40 / .1);
+    transition: transform .18s cubic-bezier(.2,.7,.2,1), background .18s, box-shadow .18s; }
+  .cal__day.is-open:hover { background: var(--p-accent); box-shadow: none; transform: translateY(-2px) scale(1.06); }
+  .cal__day.is-open:active { transform: scale(.95); }
+  .cal__day.is-open:focus-visible, .cal__day.is-free:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+  .cal__day.is-busy { background: #ece6e8; color: #6f6569; text-decoration: line-through; text-decoration-color: rgb(46 35 40 / .35); }
+  .cal__day.is-past { color: #a59ca0; }
+  .cal__day.is-today { box-shadow: inset 0 0 0 2px var(--p-ink); }
+  .cal__grid.is-drawn .cal__day { animation: cal-in .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 12ms); }
+  @keyframes cal-in { from { opacity: 0; transform: translateY(8px) scale(.92); } }
+  @media (prefers-reduced-motion: reduce) { .cal__grid.is-drawn .cal__day { animation: none; } }
+  @media (max-width: 639px) { .cal { padding: var(--s-4); } .cal__week, .cal__grid { gap: 4px; } .cal__day { font-size: 15px; border-radius: 8px; } }
+</style>
+</head>
+<body>
+<!-- type: service (site-kind other)
+     deal: hero photo (data-calm left, caja), nav-split, close-photo, footer-visit, rhythm dark-band (alquiler),
+     buttons block, mark dots (se cambia por el logo de Mypaula). Colores: los de la marca (blanco y rosa pastel).
+     moment: word-highlight en #diana.
+     HUECOS DE FOTO: cada imagen fotos/<nombre>.svg se cambia por la foto real (mismo nombre en .jpg). -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top"><img class="brand-bar" src="logo/mypaula-barra.png" alt="MyPaula" width="150" height="46"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#eventos">Eventos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#disponibilidad" data-evento="un cumpleaños">
+              <div class="panel"><img src="fotos/trabajos/menu-cumpleanos.webp" alt="Decoración de un cumpleaños" data-source="client" data-subject="cumpleaños"></div>
+              <span class="t-card">Cumpleaños</span>
+              <span class="t-small muted">Consulta tu fecha</span>
+            </a>
+            <a class="menu-card span-4" href="#disponibilidad" data-evento="una comunión">
+              <div class="panel"><img src="fotos/trabajos/menu-comuniones.webp" alt="Decoración de una comunión" data-source="client" data-subject="comunión"></div>
+              <span class="t-card">Comuniones</span>
+              <span class="t-small muted">Consulta tu fecha</span>
+            </a>
+            <a class="menu-card span-4" href="#disponibilidad" data-evento="un baby shower">
+              <div class="panel"><img src="fotos/trabajos/menu-babyshower.webp" alt="Decoración de un baby shower" data-source="client" data-subject="baby shower"></div>
+              <span class="t-card">Baby showers</span>
+              <span class="t-small muted">Consulta tu fecha</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#trabajos">Trabajos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sublimacion">Regalos</a></div>
+      <div class="nav__item nav__item--wide"><a class="nav__link" href="#alquiler">Alquiler</a></div>
+      <div class="nav__item nav__item--wide"><a class="nav__link" href="#disponibilidad">Fechas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contacto">Contacto</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20pedir%20presupuesto%20para%20un%20evento.">Pídeme presupuesto</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- PORTADA: la foto de fondo es fotos/portada (la mejor decoración de Diana, con la zona izquierda despejada) -->
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <!-- VÍDEO DE PORTADA: videos/portada.mp4 (en bucle, sin sonido). El póster se ve mientras carga. -->
+    <video class="hero__bg" data-hero-video autoplay muted loop playsinline preload="auto" poster="fotos/portada.jpg" aria-hidden="true" style="--ly-pos: 70% 50%; --ly-pos-phone: 75% 50%">
+      <source media="(max-width: 767px)" src="videos/portada-movil.mp4" type="video/mp4">
+      <source src="videos/portada.mp4" type="video/mp4">
+    </video>
+    <button class="video-toggle" type="button" data-video-toggle aria-label="Pausar el vídeo" data-state="playing" hidden>
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg>
+    </button>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Decora tu evento con <img class="h1-firma" src="logo/mypaula-firma.png" alt="MyPaula" width="1085" height="422"></h1>
+        <p class="hero__lead">Soy Diana. Con más de 10 años de experiencia, transformo ideas en momentos inolvidables, combinando creatividad y diseño.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20pedir%20presupuesto%20para%20un%20evento.">Pídeme presupuesto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#trabajos">Ver mis trabajos</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+
+  <!-- EVENTOS: la lista de eventos, cada uno con su mensaje de WhatsApp ya escrito -->
+  <section class="section" id="eventos" aria-labelledby="eventos-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div data-rv class="section-head">
+            <h2 id="eventos-h">Los eventos que decoro</h2>
+          </div>
+          <ul class="rows" data-rv-group="80">
+            <li data-rv><span class="rows__name">Cumpleaños</span><a class="rows__value link" href="#disponibilidad" data-evento="un cumpleaños">Ver fechas</a><p>De los peques y de los grandes.</p></li>
+            <li data-rv><span class="rows__name">Comuniones</span><a class="rows__value link" href="#disponibilidad" data-evento="una comunión">Ver fechas</a><p>El salón y los detallitos para tus invitados.</p></li>
+            <li data-rv><span class="rows__name">Baby showers</span><a class="rows__value link" href="#disponibilidad" data-evento="un baby shower">Ver fechas</a><p>Todo decorado en los colores que sueñes.</p></li>
+            <li data-rv><span class="rows__name">Quince años</span><a class="rows__value link" href="#disponibilidad" data-evento="unos quince años">Ver fechas</a><p>Trono, arco de globos y el 15 en luz, como se merece.</p></li>
+            <li data-rv><span class="rows__name">Bautizos</span><a class="rows__value link" href="#disponibilidad" data-evento="un bautizo">Ver fechas</a><p>Para celebrar después de la ceremonia.</p></li>
+            <li data-rv><span class="rows__name">Bodas</span><a class="rows__value link" href="#disponibilidad" data-evento="una boda">Ver fechas</a><p>El banquete y cada rincón del local.</p></li>
+            <li data-rv><span class="rows__name">Eventos de empresa</span><a class="rows__value link" href="#disponibilidad" data-evento="un evento de empresa">Ver fechas</a><p>Aniversarios, presentaciones y fiestas de equipo.</p></li>
+          </ul>
+        </div>
+        <!-- VÍDEO VERTICAL: videos/eventos.mp4 (9:16, sin sonido), un poco de todos los eventos -->
+        <div class="reel-col span-6 start-7">
+          <figure class="reel" data-rv="zoom"><video data-inview-video muted loop playsinline preload="metadata" poster="fotos/video-eventos.jpg" aria-label="Vídeo con eventos decorados por Diana"><source src="videos/eventos.mp4" type="video/mp4"></video></figure>
+        </div>
+      </div>
+    </div>
+    <div class="wave" aria-hidden="true">
+      <svg class="w1" viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 52 C 240 12, 480 12, 720 52 S 1200 92, 1440 52 S 1920 12, 2160 52 S 2640 92, 2880 52 V110 H0Z"/></svg>
+      <svg class="w2" viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 74 C 180 44, 540 44, 720 74 S 1260 104, 1440 74 S 1980 44, 2160 74 S 2700 104, 2880 74 V110 H0Z"/></svg>
+    </div>
+  </section>
+
+
+
+  <!-- TRABAJOS: fila deslizable (fotos/trabajos); cada foto abre WhatsApp con "quiero algo parecido" -->
+  <section class="section" id="trabajos" aria-labelledby="trabajos-h">
+    <div class="wrap">
+      <div data-rv class="section-head section-head--row">
+        <div><h2 id="trabajos-h">Algunas de mis decoraciones</h2><p>¿Te enamoraste de alguno? Toca la foto y te hago uno parecido.</p></div>
+      </div>
+      <div>
+        <div class="rail-wrap">
+<div class="rail" data-rail id="rail-trabajos" tabindex="0" aria-label="Fotos, desliza para ver más">
+          <a class="rail__item" data-rv style="--rv-d: 0ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/cumpleanos.webp" alt="Cumpleaños con arco de globos negros y dorados y pared de lentejuelas" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 70ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20unos%20quince%20a%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-quince-azul.webp" alt="Quince años en azul, blanco y dorado con trono, 15 en luz y mariposa luminosa" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 140ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20una%20comuni%C3%B3n%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/comunion.webp" alt="Primera comunión con globos blancos, crema y dorados y tarta" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 210ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20de%20rock%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-rock.webp" alt="Cumpleaños de rock and roll con globos negros, plata y rojos y discos de vinilo" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 280ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20baby%20shower%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/babyshower.webp" alt="Baby shower en blanco y dorado con osito de peluche" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 350ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-aitana.webp" alt="Cumpleaños con globos cromados rosas y dorados, pared de lentejuelas y neón Happy Birthday" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 420ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20bautizo%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-bautizo.webp" alt="Bautizo con columna de globos crema y rosa y cruz de neón" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20unos%20quince%20a%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/quince.webp" alt="Quince años con trono, arco de globos verdes y el 15 en luz" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20de%20granja%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-granja-2.webp" alt="Cumpleaños infantil de granja con molino, granero y animales" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20una%20comuni%C3%B3n%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-comunion-rosa.webp" alt="Primera comunión en rosa con trono, arco de flores y mariposas" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-45.webp" alt="Cumpleaños de 45 con globos granates y dorados y pared de lentejuelas" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20una%20boda%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/boda.webp" alt="Rincón de boda con aro de flores blancas, tela y pedestales dorados" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20unos%20quince%20a%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-sabrina.webp" alt="Quince años en rosa, azul y dorado con neón Mis Quince y tarta" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-arco-flores.webp" alt="Cumpleaños con arco de globos rosas y verdes con flores y mariposa de luz" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-lazo.webp" alt="Cumpleaños con pared de lentejuelas, gran lazo plateado y globos rosas" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20de%20granja%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-granja.webp" alt="Primer cumpleaños de granja con globos amarillos, verdes y rojos" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20unos%20quince%20a%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-xv-lila.webp" alt="Quince años en lila con arco de flores, mariposas y letras XV de luz" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20unos%20detalles%20para%20invitados%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/detalles.webp" alt="Detalles para invitados de boda: sombrillas de papel y sombreros" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20unos%20quince%20a%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-trono-flores.webp" alt="Quince años con trono blanco, arco de flores y 15 de luces" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20un%20cumplea%C3%B1os%20en%20tu%20web%20y%20quiero%20algo%20parecido."><figure class="pic pic--45"><img src="fotos/trabajos/t-18.webp" alt="Cumpleaños de 18 con arco de globos negros y dorados y números de luz" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+        </div>
+        <div class="rail-nav" data-rail-nav="rail-trabajos">
+            <button class="cal__btn" type="button" data-rail-prev disabled aria-label="Fotos anteriores"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="cal__btn" type="button" data-rail-next aria-label="Más fotos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALQUILER (la banda oscura): material que se alquila suelto, cada foto con su mensaje -->
+  <section class="section ground-inverse" id="alquiler" aria-labelledby="alquiler-h">
+    <div class="wave wave--top" aria-hidden="true">
+      <svg class="w1" viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 52 C 240 12, 480 12, 720 52 S 1200 92, 1440 52 S 1920 12, 2160 52 S 2640 92, 2880 52 V110 H0Z"/></svg>
+      <svg class="w2" viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 74 C 180 44, 540 44, 720 74 S 1260 104, 1440 74 S 1980 44, 2160 74 S 2700 104, 2880 74 V110 H0Z"/></svg>
+    </div>
+    <div class="wrap">
+      <div data-rv class="section-head section-head--row">
+        <div><h2 id="alquiler-h">Alquilo material para fiestas. <span class="muted">También sin contratar la decoración.</span></h2></div>
+        <a class="link" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20alquilar%20material%20para%20un%20evento.">Alquilar material</a>
+      </div>
+      <div class="rail-wrap">
+        <div class="rail rail--one" data-rail id="rail-alquiler" tabindex="0" aria-label="Material de alquiler, desliza para ver más">
+          <a class="rail__item rent" data-rv style="--rv-d: 0ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20alquilar%20el%20trono%20dorado%20de%20quince%20a%C3%B1os.%20%C2%BFLo%20tienes%20libre%20para%20mi%20fecha%3F">
+            <figure class="pic pic--45"><img src="fotos/alquiler/trono-dorado.webp" alt="Trono blanco y dorado de respaldo alto con capitoné" width="800" height="1000" loading="lazy" data-source="client"></figure>
+            <span class="rent__name">Trono de quince años</span>
+            <span class="rent__info">Blanco y dorado, para la quinceañera, tu sesión de fotos o tu evento.</span>
+          </a>
+          <a class="rail__item rent" data-rv style="--rv-d: 80ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20alquilar%20el%20trono%20plateado%20estilo%20real.%20%C2%BFLo%20tienes%20libre%20para%20mi%20fecha%3F">
+            <figure class="pic pic--45"><img src="fotos/alquiler/trono-plata.webp" alt="Sillón plateado de estilo real con respaldo ovalado capitoné" width="800" height="1000" loading="lazy" data-source="client"></figure>
+            <span class="rent__name">Trono estilo real</span>
+            <span class="rent__info">Plateado y blanco. Pieza única: resérvalo con tiempo.</span>
+          </a>
+          <a class="rail__item rent" data-rv style="--rv-d: 160ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20alquilar%20las%20mariposas%20de%20luz%20LED.%20%C2%BFLo%20tienes%20libre%20para%20mi%20fecha%3F">
+            <figure class="pic pic--45"><img src="fotos/alquiler/mariposas.webp" alt="Dos mariposas blancas de luz LED sobre pie, una de 1 metro y otra de 80 centímetros" width="800" height="1000" loading="lazy" data-source="client"></figure>
+            <span class="rent__name">Mariposas de luz LED</span>
+            <span class="rent__info">Dos mariposas iluminadas de 1 m y 80 cm de alto.</span>
+          </a>
+          <a class="rail__item rent" data-rv style="--rv-d: 240ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20alquilar%20las%20sillas%20plegables%20negras.%20%C2%BFLo%20tienes%20libre%20para%20mi%20fecha%3F">
+            <figure class="pic pic--45"><img src="fotos/alquiler/sillas.webp" alt="Sillas plegables negras con patas metálicas" width="800" height="1000" loading="lazy" data-source="client"></figure>
+            <span class="rent__name">Sillas plegables negras</span>
+            <span class="rent__info">Tengo 20 sillas para tus invitados.</span>
+          </a>
+          <a class="rail__item rent" data-rv style="--rv-d: 320ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20alquilar%20los%20platos%20transparentes.%20%C2%BFLo%20tienes%20libre%20para%20mi%20fecha%3F">
+            <figure class="pic pic--45"><img src="fotos/alquiler/platos.webp" alt="Plato transparente de cristal labrado" width="800" height="1000" loading="lazy" data-source="client"></figure>
+            <span class="rent__name">Platos transparentes</span>
+            <span class="rent__info">De cristal labrado, de 25 y 30 cm. Hasta 80 unidades.</span>
+          </a>
+        </div>
+        <div class="rail-nav" data-rail-nav="rail-alquiler">
+            <button class="cal__btn" type="button" data-rail-prev disabled aria-label="Material anterior"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="cal__btn" type="button" data-rail-next aria-label="Más material"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+      </div>
+      <p class="note">Y tengo mucho más material. Pregúntame por lo que necesites.</p>
+    </div>
+    <div class="wave" aria-hidden="true">
+      <svg class="w1" viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 52 C 240 12, 480 12, 720 52 S 1200 92, 1440 52 S 1920 12, 2160 52 S 2640 92, 2880 52 V110 H0Z"/></svg>
+      <svg class="w2" viewBox="0 0 2880 110" preserveAspectRatio="none"><path d="M0 74 C 180 44, 540 44, 720 74 S 1260 104, 1440 74 S 1980 44, 2160 74 S 2700 104, 2880 74 V110 H0Z"/></svg>
+    </div>
+  </section>
+
+  <!-- REGALOS PERSONALIZADOS: fila deslizable (fotos/sublimacion) -->
+  <section class="section" id="sublimacion" aria-labelledby="sublimacion-h">
+    <div class="wrap">
+      <div data-rv class="section-head section-head--row">
+        <div><h2 id="sublimacion-h">Regalos personalizados</h2>
+        <p>Tazas, camisetas, jarras, bolsas, globos, copas, velitas y más, con el nombre, la foto o el diseño que tú quieras. Los hago con todo el cariño. <a class="link" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20encargar%20algo%20personalizado.">Encárgame un regalo</a></p></div>
+      </div>
+      <div>
+        <div class="rail-wrap">
+<div class="rail" data-rail id="rail-regalos" tabindex="0" aria-label="Fotos, desliza para ver más">
+          <a class="rail__item" data-rv style="--rv-d: 0ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20la%20bolsa%20regalo%20con%20taza%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/regalo-mama.webp" alt="Bolsa regalo para mamá con taza y joyero personalizados" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 70ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20la%20bolsa%20con%20inicial%20y%20nombre%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-bolsa-paula.webp" alt="Bolsa de tela personalizada con una P dorada de purpurina y el nombre Paula" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 140ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20la%20camiseta%20de%20Colombia%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-camiseta-colombia.webp" alt="Camiseta blanca personalizada con los colores de Colombia y el escudo de su selección" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 210ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20el%20globo%20personalizado%20con%20rosas%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-ivonne.webp" alt="Globo personalizado Happy Birthday con nombre y caja de rosas" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 280ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20las%20velitas%20personalizadas%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/velitas.webp" alt="Velitas personalizadas con tarjeta para recuerdos de comunión y bautizo" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 350ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20las%20cajas%20de%20recuerdo%20de%20comuni%C3%B3n%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-caja-zoe.webp" alt="Caja de recuerdo de primera comunión con lazo rosa, cruz dorada y el nombre Zoe" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 420ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20la%20camiseta%20personalizada%20del%20coche%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-camiseta-audi.webp" alt="Camiseta negra personalizada con un diseño del coche Audi R8" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20el%20columpio%20para%20los%20anillos%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-columpio.webp" alt="Columpio para anillos de boda con flores y caja Mrs & Mr" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20la%20bolsa%20de%20tela%20personalizada%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/bolsa.webp" alt="Bolsa de tela personalizada con flores y nombre" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20los%20recuerdos%20de%20comuni%C3%B3n%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-recuerdos-comunion.webp" alt="Recuerdos de primera comunión en cajitas transparentes con lazo rosa y cruz dorada, uno por invitado" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20el%20globo%20de%20coraz%C3%B3n%20con%20flores%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-corazon.webp" alt="Globo de corazón personalizado con ramo de lirios y margaritas" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20el%20im%C3%A1n%20personalizado%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-iman.webp" alt="Imán personalizado con una frase y colores vivos" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20la%20jarra%20personalizada%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/jarra.webp" alt="Jarra de cristal esmerilado personalizada con frase" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20las%20copas%20de%20boda%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-copas-caja.webp" alt="Copas de boda decoradas con encaje y yute en su caja" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20los%20regalos%20para%20empresas%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-farmasi.webp" alt="Cojines y neceseres personalizados con el logo de una empresa" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20la%20caja%20de%20velitas%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-velitas-caja.webp" alt="Caja de siete velas personalizadas con vírgenes y purpurina dorada" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+          <a class="rail__item" data-rv style="--rv-d: 490ms" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20he%20visto%20las%20copas%20con%20flores%20en%20tu%20web%20y%20quiero%20encargar%20algo%20as%C3%AD."><figure class="pic pic--45"><img src="fotos/sublimacion/r-copas-naranja.webp" alt="Copas de boda con flores naranjas, encaje y yute" width="800" height="1000" loading="lazy" data-source="client"></figure></a>
+        </div>
+        <div class="rail-nav" data-rail-nav="rail-regalos">
+            <button class="cal__btn" type="button" data-rail-prev disabled aria-label="Fotos anteriores"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="cal__btn" type="button" data-rail-next aria-label="Más fotos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE DIANA: la frase se ilumina palabra a palabra al bajar (moment word-highlight) -->
+  <section class="section statement" id="diana" data-moment="word-highlight" aria-label="Sobre mí">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-7 stack-4">
+          <p class="t-label">Sobre mí</p>
+          <p class="mo-wh__text">Soy Diana. Con más de 10 años de experiencia creando momentos especiales, transformo tus ideas en <strong>decoraciones únicas</strong>. Me adapto a tus gustos y a tu presupuesto para hacer realidad tus sueños.</p>
+        </div>
+        <figure class="pic span-4 start-9" data-rv="zoom"><img src="fotos/diana.webp" alt="Diana sonriendo con un ramo de flores delante de una gran pared de globos rosas, verdes y crema con flores y una mariposa de luz" width="800" height="1000" loading="lazy" data-source="client"></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DISPONIBILIDAD: solo Diana abre o cierra días (en su Google Calendar); aquí solo se miran.
+       Los datos de conexión van en js/mypaula.js (CALENDARIO). Sin ellos se ven días de ejemplo. -->
+  <section class="section" id="disponibilidad" aria-labelledby="disp-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <div class="section-head" data-rv>
+            <h2 id="disp-h">Consulta tu fecha</h2>
+            <p>Toca el día de tu evento y me escribes por WhatsApp con la fecha ya puesta. Te confirmo enseguida si lo tengo libre.</p>
+          </div>
+          <p class="t-label" id="tipo-l">¿Qué vas a celebrar?</p>
+          <div class="chips" role="group" aria-labelledby="tipo-l" data-rv>
+            <button class="chip" type="button" data-evento-chip="un cumpleaños" aria-pressed="false">Cumpleaños</button>
+            <button class="chip" type="button" data-evento-chip="una comunión" aria-pressed="false">Comunión</button>
+            <button class="chip" type="button" data-evento-chip="un baby shower" aria-pressed="false">Baby shower</button>
+            <button class="chip" type="button" data-evento-chip="unos quince años" aria-pressed="false">Quince años</button>
+            <button class="chip" type="button" data-evento-chip="un bautizo" aria-pressed="false">Bautizo</button>
+            <button class="chip" type="button" data-evento-chip="una boda" aria-pressed="false">Boda</button>
+            <button class="chip" type="button" data-evento-chip="un evento de empresa" aria-pressed="false">Empresa</button>
+            <button class="chip" type="button" data-evento-chip="alquilar material" aria-pressed="false">Alquiler</button>
+            <button class="chip" type="button" data-evento-chip="un regalo personalizado" aria-pressed="false">Regalo</button>
+          </div>
+          <p class="cal-note">Para decoraciones necesito al menos <strong>15 días</strong> de antelación. Para regalos y alquiler, <strong>5 días</strong>.</p>
+          <p class="legend" data-cal-legend hidden><span class="l-free">Libre</span><span class="l-busy">Ocupado</span></p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="cal" data-cal data-wa="https://wa.me/34603825276" data-rv="zoom">
+            <div class="cal__head">
+              <h3 class="cal__title" data-cal-title aria-live="polite">Calendario</h3>
+              <div class="cal__nav">
+                <button class="cal__btn" type="button" data-cal-prev aria-label="Mes anterior"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="cal__btn" type="button" data-cal-next aria-label="Mes siguiente"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            <div class="cal__week" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="cal__grid" data-cal-grid></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CÓMO FUNCIONA: tres pasos -->
+  <section class="section" id="como" aria-labelledby="como-h">
+    <div class="wrap">
+      <div class="section-head" data-rv><h2 id="como-h">Tu evento en 3 pasos</h2></div>
+      <div class="grid" data-rv-group="140">
+        <article class="card card--row span-4" data-rv>
+          <span class="step-num">1</span>
+          <h3>Escríbeme por WhatsApp</h3>
+          <p>Cuéntame la fecha, qué celebras, cuántos invitados seréis y dónde será.</p>
+          <div class="panel">
+            <div class="chat" role="img" aria-label="Ejemplo de conversación por WhatsApp con Diana">
+              <p class="chat__msg chat__msg--me" data-rv="pop" style="--rv-d: 500ms">Hola Diana, es la comunión de mi hija el 16 de mayo, unos 40 invitados en un salón de Parla.</p>
+              <p class="chat__msg chat__msg--her" data-rv="pop" style="--rv-d: 1400ms"><span class="chat__who">Diana</span>¡Hola! Qué ilusión. ¿Qué colores les gustan? Te preparo el presupuesto.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row span-4" data-rv>
+          <span class="step-num">2</span>
+          <h3>Te preparo el presupuesto</h3>
+          <p>Lo hago a tu medida y me adapto a lo que quieras gastar.</p>
+          <div class="panel"><img class="frame__img" src="fotos/paso-presupuesto.webp" alt="Diana subida a una escalera montando una columna de globos granates y dorados" loading="lazy" data-source="client" data-subject="preparación"></div>
+        </article>
+        <article class="card card--row span-4" data-rv>
+          <span class="step-num">3</span>
+          <h3>Disfruta de tu fiesta</h3>
+          <p>Yo monto la decoración en el local o en tu casa, con mi propio material. Tú solo a gozar.</p>
+          <div class="panel"><img class="frame__img" src="fotos/paso-montaje.webp" alt="Decoración de 45 cumpleaños terminada en un restaurante, con globos granates y dorados y pared de lentejuelas" loading="lazy" data-source="client" data-subject="montaje"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- PIDE PRESUPUESTO: botón de WhatsApp y la decoración en 3D (fotos/decoracion-15.webp) -->
+  <section class="section" id="presupuesto" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Pídeme presupuesto para tu evento</h2><p class="t-lead">Escríbeme por WhatsApp con la fecha y lo que celebras, y la soñamos juntos.</p></div>
+        <a class="btn btn--primary" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20pedir%20presupuesto%20para%20un%20evento.">Pídeme presupuesto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <!-- DECORACIÓN EN 3D: fotos/decoracion-15.webp (fiesta de quince años; el panel de la foto va desenfocado) -->
+      <div class="d3" data-d3 role="img" aria-label="Decoración de quince años de Diana: trono blanco y dorado, arco de globos rosas, lilas y dorados, mesa dulce con tarta, número 15 de neón y flores">
+        <div class="d3__stage">
+          <span class="d3__floor" aria-hidden="true"></span>
+          <img class="d3__img" src="fotos/decoracion-15.webp" alt="" width="1044" height="687" loading="lazy" data-source="client">
+          <span class="d3__shine" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <!-- PREGUNTAS: todas abiertas -->
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="preguntas-h">Preguntas frecuentes</h2>
+          <p class="muted">¿No ves la tuya? Escríbeme y te respondo.</p>
+          <p><a class="link" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20tengo%20una%20pregunta.">Hacerme una pregunta</a></p>
+        </div>
+        <div class="faq span-6 start-7" data-rv-group="90">
+          <div class="faq__item" data-rv><h3>¿Trabajas fuera de Madrid capital?</h3><p>Sí. Soy de Parla y trabajo en todo Madrid y alrededores.</p></div>
+          <div class="faq__item" data-rv><h3>¿Puedo alquilar material sin la decoración?</h3><p>Claro. Los tronos, las sillas, las mariposas de luz, los platos y el resto de mi material se alquilan sueltos.</p></div>
+          <div class="faq__item" data-rv><h3>¿Te adaptas a mi presupuesto?</h3><p>Sí. Dime cuánto quieres gastar y te propongo una decoración que encaje.</p></div>
+          <div class="faq__item" data-rv><h3>¿Decoras también en casa?</h3><p>Sí, aunque suelo trabajar en locales. Cuéntame dónde será tu fiesta.</p></div>
+          <div class="faq__item" data-rv><h3>¿Los recuerdos y detalles van aparte?</h3><p>No. Los recuerdos, toppers y centros de mesa van incluidos en el presupuesto del evento.</p></div>
+          <div class="faq__item" data-rv><h3>¿Con cuánta antelación te lo pido?</h3><p>Para decoraciones, con al menos 15 días. Para regalos personalizados y alquiler de material, con 5 días.</p></div>
+          <div class="faq__item" data-rv><h3>¿Cómo te pido presupuesto?</h3><p>Por WhatsApp. Cuéntame la fecha, qué celebras y cuántos invitados seréis.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACTO: falta el correo y el resto de redes (los pasa Christopher) -->
+  <section class="section" id="contacto" aria-labelledby="contacto-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4" data-rv>
+          <h2 id="contacto-h">Contacto</h2>
+          <p class="muted">Escríbeme por donde te quede más cómodo. Te contesto yo misma.</p>
+        </div>
+        <ul class="contact span-6 start-7" data-rv-group="90">
+          <li data-rv><a class="contact__row" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20te%20escribo%20desde%20tu%20web.">
+            <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></span>
+            <span><span class="contact__label">WhatsApp</span><span class="contact__value">603 825 276</span></span></a></li>
+          <li data-rv><a class="contact__row" href="tel:+34603825276">
+            <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.6 5a2 2 0 0 1 2-2z"/></svg></span>
+            <span><span class="contact__label">Teléfono</span><span class="contact__value">603 825 276</span></span></a></li>
+          <!-- CORREO: <li data-rv><a class="contact__row" href="mailto:CORREO"> … <span class="contact__label">Correo</span><span class="contact__value">CORREO</span></a></li> -->
+          <li data-rv><a class="contact__row" href="https://www.instagram.com/mypauladeco/">
+            <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+            <span><span class="contact__label">Instagram</span><span class="contact__value">@mypauladeco</span></span></a></li>
+          <li data-rv><a class="contact__row" href="https://www.tiktok.com/@mypaula7">
+            <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.7"/></svg></span>
+            <span><span class="contact__label">TikTok</span><span class="contact__value">@mypaula7</span></span></a></li>
+          <!-- FACEBOOK: misma fila con su enlace -->
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="pie">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-7 stack-4">
+          <address class="footer__address">Parla, Madrid</address>
+          <p>Decoro eventos en todo Madrid y alrededores.</p>
+        </div>
+        <div class="span-4 start-9"><img class="brand-full" src="logo/mypaula-logo.png" alt="MyPaula" width="1373" height="994" loading="lazy"></div>
+      </div>
+      <nav class="footer__nav" aria-label="Pie de página">
+        <a href="#eventos">Eventos</a>
+        <a href="#alquiler">Alquiler</a>
+        <a href="#sublimacion">Regalos</a>
+        <a href="#disponibilidad">Fechas</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://www.instagram.com/mypauladeco/">Instagram</a>
+        <a href="https://www.tiktok.com/@mypaula7">TikTok</a>
+      </nav>
+      <div class="footer__legal">
+        <span>&copy; 2026 MyPaula</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- VENTANA DE WHATSAPP EN ORDENADOR: código QR con el mismo mensaje, abrir WhatsApp aquí y copiar el número -->
+<dialog class="wa-dlg" id="wa-dlg" aria-labelledby="wa-dlg-h">
+  <form method="dialog" class="wa-dlg__close"><button type="submit" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></form>
+  <h2 id="wa-dlg-h" class="wa-dlg__h">Escríbeme por WhatsApp</h2>
+  <p class="wa-dlg__p">Escanea el código con la cámara de tu móvil y se abrirá nuestro chat con tu mensaje ya escrito.</p>
+  <div class="wa-dlg__qr" data-wa-qr role="img" aria-label="Código QR para abrir el chat de WhatsApp en el móvil"></div>
+  <p class="wa-dlg__msg" data-wa-msg></p>
+  <a class="btn btn--primary wa-dlg__open" data-wa-open href="https://wa.me/34603825276" target="_blank" rel="noopener">Abrir WhatsApp en este ordenador</a>
+  <div class="wa-dlg__num">
+    <span>O guarda mi número: <strong>603 825 276</strong></span>
+    <button class="wa-dlg__copy" type="button" data-wa-copy>Copiar</button>
+  </div>
+</dialog>
+
+<nav class="actionbar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="https://wa.me/34603825276?text=Hola%20Diana%2C%20quiero%20pedir%20presupuesto%20para%20un%20evento.">Pídeme presupuesto</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="js/qrcode.js" defer></script>
+<script type="module" src="js/mypaula.js"></script>
+</body>
+</html>
